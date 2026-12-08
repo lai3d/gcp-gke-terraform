@@ -6,6 +6,7 @@ Terraform config for a regional GKE Standard cluster:
 - Private nodes + Cloud NAT
 - Dedicated least-privilege node service account
 - Workload Identity enabled
+- GKE Dataplane V2 (managed Cilium/eBPF) with built-in NetworkPolicy
 - Autoscaling node pool (separately managed)
 
 ## Prerequisites
@@ -34,6 +35,18 @@ Then connect:
 $(terraform output -raw get_credentials)
 kubectl get nodes
 ```
+
+## Networking
+
+The cluster uses **GKE Dataplane V2** (`datapath_provider = "ADVANCED_DATAPATH"`),
+Google's managed Cilium-based eBPF dataplane. Kubernetes NetworkPolicy is enforced
+out of the box; no Calico or self-managed Cilium needed.
+
+> `datapath_provider` can only be set at creation — changing it recreates the cluster.
+
+Set `enable_dpv2_observability = true` to turn on Dataplane V2 observability
+(Hubble metrics + Hubble Relay). Then use the Hubble CLI via
+`kubectl -n gke-managed-dpv2-observability port-forward ...` or Cloud Monitoring.
 
 ## Storage
 

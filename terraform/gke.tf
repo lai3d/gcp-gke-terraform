@@ -30,6 +30,19 @@ resource "google_container_cluster" "primary" {
     channel = "REGULAR"
   }
 
+  # GKE Dataplane V2 (managed Cilium/eBPF). Built-in NetworkPolicy enforcement,
+  # replaces kube-proxy. Changing this after creation recreates the cluster.
+  datapath_provider = "ADVANCED_DATAPATH"
+
+  monitoring_config {
+    enable_components = ["SYSTEM_COMPONENTS"]
+
+    advanced_datapath_observability_config {
+      enable_metrics = var.enable_dpv2_observability
+      enable_relay   = var.enable_dpv2_observability
+    }
+  }
+
   ip_allocation_policy {
     cluster_secondary_range_name  = "pods"
     services_secondary_range_name = "services"

@@ -44,3 +44,9 @@ variable "enable_gcs_fuse_csi" {
   type        = bool
   default     = false
 }
+
+variable "enable_dpv2_observability" {
+  description = "Enable GKE Dataplane V2 observability (Cilium/Hubble metrics + Hubble Relay)."
+  type        = bool
+  default     = false
+}
