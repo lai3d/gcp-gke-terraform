@@ -44,6 +44,16 @@ resource "google_container_cluster" "primary" {
   workload_identity_config {
     workload_pool = "${var.project_id}.svc.id.goog"
   }
+
+  addons_config {
+    gcp_filestore_csi_driver_config {
+      enabled = var.enable_filestore_csi
+    }
+
+    gcs_fuse_csi_driver_config {
+      enabled = var.enable_gcs_fuse_csi
+    }
+  }
 }
 
 resource "google_container_node_pool" "primary" {

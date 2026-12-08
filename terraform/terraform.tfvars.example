@@ -1,3 +1,7 @@
 project_id   = "your-project-id"
 region       = "asia-southeast1"
 cluster_name = "my-gke"
+
+# Optional storage add-ons
+enable_filestore_csi = false
+enable_gcs_fuse_csi  = false

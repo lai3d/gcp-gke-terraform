@@ -32,3 +32,15 @@ variable "max_nodes" {
   type        = number
   default     = 3
 }
+
+variable "enable_filestore_csi" {
+  description = "Enable the Filestore CSI driver (ReadWriteMany NFS volumes). Requires file.googleapis.com."
+  type        = bool
+  default     = false
+}
+
+variable "enable_gcs_fuse_csi" {
+  description = "Enable the Cloud Storage FUSE CSI driver (mount GCS buckets as volumes)."
+  type        = bool
+  default     = false
+}

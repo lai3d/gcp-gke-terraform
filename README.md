@@ -35,6 +35,19 @@ $(terraform output -raw get_credentials)
 kubectl get nodes
 ```
 
+## Storage
+
+The Compute Engine Persistent Disk CSI driver is on by default and provides the
+`standard-rwo` (pd-balanced, default), `premium-rwo` (pd-ssd) and `standard`
+(pd-standard) StorageClasses — all ReadWriteOnce.
+
+Optional add-ons (off by default), toggled in `terraform.tfvars`:
+
+| Variable | Driver | Use case |
+|---|---|---|
+| `enable_filestore_csi` | Filestore CSI | ReadWriteMany NFS volumes (min 1 TiB; enable `file.googleapis.com` first) |
+| `enable_gcs_fuse_csi` | Cloud Storage FUSE CSI | Mount GCS buckets as volumes (uses Workload Identity for bucket access) |
+
 ## Teardown
 
 ```bash
