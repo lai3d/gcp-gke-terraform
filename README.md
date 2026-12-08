@@ -22,6 +22,7 @@ terraform/   # the GKE cluster (state stored in the GCS bucket)
 
 - [Terraform](https://developer.hashicorp.com/terraform/install) >= 1.5
 - [gcloud CLI](https://cloud.google.com/sdk/docs/install)
+- kubectl + `gke-gcloud-auth-plugin` (`gcloud components install kubectl gke-gcloud-auth-plugin`)
 
 ```bash
 gcloud auth application-default login
