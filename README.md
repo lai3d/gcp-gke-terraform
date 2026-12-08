@@ -9,6 +9,13 @@ Terraform config for a regional GKE Standard cluster:
 - GKE Dataplane V2 (managed Cilium/eBPF) with built-in NetworkPolicy
 - Autoscaling node pool (separately managed)
 
+## Layout
+
+```
+bootstrap/   # one-time: enables APIs, creates the GCS state bucket (local state)
+terraform/   # the GKE cluster (state stored in the GCS bucket)
+```
+
 ## Prerequisites
 
 - [Terraform](https://developer.hashicorp.com/terraform/install) >= 1.5
@@ -16,15 +23,33 @@ Terraform config for a regional GKE Standard cluster:
 
 ```bash
 gcloud auth application-default login
-gcloud services enable container.googleapis.com compute.googleapis.com --project YOUR_PROJECT
 ```
 
-## Usage
+## 1. Bootstrap (once per project)
+
+Enables the required APIs and creates a versioned, private GCS bucket for state.
+
+```bash
+cd bootstrap
+cp terraform.tfvars.example terraform.tfvars   # set project_id
+terraform init
+terraform apply
+terraform output -raw backend_hcl > ../terraform/backend.hcl
+```
+
+The bootstrap state is local (`bootstrap/terraform.tfstate`, git-ignored). Back it
+up, or move it into the bucket afterwards by adding
+`backend "gcs" { bucket = "<bucket>"  prefix = "bootstrap" }` to
+`bootstrap/versions.tf` and running `terraform init -migrate-state`.
+
+The bucket has `prevent_destroy = true`; remove that before destroying it.
+
+## 2. Cluster
 
 ```bash
 cd terraform
-cp terraform.tfvars.example terraform.tfvars   # edit project_id
-terraform init
+cp terraform.tfvars.example terraform.tfvars   # set project_id
+terraform init -backend-config=backend.hcl
 terraform plan
 terraform apply
 ```

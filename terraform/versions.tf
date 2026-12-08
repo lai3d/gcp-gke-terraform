@@ -8,11 +8,11 @@ terraform {
     }
   }
 
-  # Remote state (recommended). Create the bucket first, then uncomment:
-  # backend "gcs" {
-  #   bucket = "YOUR_TF_STATE_BUCKET"
-  #   prefix = "gke"
-  # }
+  # Remote state in GCS (bucket created by ../bootstrap).
+  # Bucket name comes from backend.hcl: terraform init -backend-config=backend.hcl
+  backend "gcs" {
+    prefix = "gke"
+  }
 }
 
 provider "google" {
