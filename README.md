@@ -1,5 +1,7 @@
 # GKE on GCP with Terraform
 
+[![terraform](https://github.com/lai3d/gcp-gke-terraform/actions/workflows/terraform.yml/badge.svg)](https://github.com/lai3d/gcp-gke-terraform/actions/workflows/terraform.yml)
+
 Terraform config for a regional GKE Standard cluster:
 
 - Custom VPC + subnet with secondary ranges (VPC-native)
