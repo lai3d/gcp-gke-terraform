@@ -1,3 +1,7 @@
+locals {
+  location = coalesce(var.location, var.region)
+}
+
 resource "google_service_account" "nodes" {
   account_id   = "${var.cluster_name}-nodes"
   display_name = "GKE nodes for ${var.cluster_name}"
@@ -17,7 +21,7 @@ resource "google_project_iam_member" "nodes" {
 
 resource "google_container_cluster" "primary" {
   name     = var.cluster_name
-  location = var.region
+  location = local.location
 
   network    = google_compute_network.vpc.id
   subnetwork = google_compute_subnetwork.subnet.id
@@ -72,7 +76,7 @@ resource "google_container_cluster" "primary" {
 resource "google_container_node_pool" "primary" {
   name     = "primary"
   cluster  = google_container_cluster.primary.name
-  location = var.region
+  location = local.location
 
   initial_node_count = var.min_nodes
 

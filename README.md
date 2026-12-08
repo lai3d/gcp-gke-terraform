@@ -94,4 +94,5 @@ Optional add-ons (off by default), toggled in `terraform.tfvars`:
 terraform destroy
 ```
 
-> Note: a regional cluster runs nodes in 3 zones, so `min_nodes = 1` means 3 nodes total.
+> Note: by default the cluster is regional and runs nodes in 3 zones, so `min_nodes = 1`
+> means 3 nodes total. Set `location = "asia-southeast1-a"` for a cheaper zonal cluster.

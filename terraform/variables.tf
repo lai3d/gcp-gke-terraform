@@ -9,6 +9,12 @@ variable "region" {
   default     = "asia-southeast1"
 }
 
+variable "location" {
+  description = "Cluster location: a region (regional cluster, nodes in 3 zones) or a zone (zonal, cheaper for testing). Defaults to var.region."
+  type        = string
+  default     = null
+}
+
 variable "cluster_name" {
   description = "GKE cluster name"
   type        = string

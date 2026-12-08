@@ -1,5 +1,6 @@
 project_id   = "your-project-id"
 region       = "asia-southeast1"
+# location   = "asia-southeast1-a"  # zonal cluster (cheaper for testing)
 cluster_name = "my-gke"
 
 # Optional storage add-ons
