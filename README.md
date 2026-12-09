@@ -1,5 +1,7 @@
 # GKE on GCP with Terraform
 
+**English** | [简体中文](README.zh-CN.md)
+
 [![terraform](https://github.com/lai3d/gcp-gke-terraform/actions/workflows/terraform.yml/badge.svg)](https://github.com/lai3d/gcp-gke-terraform/actions/workflows/terraform.yml)
 
 Terraform config for a regional GKE Standard cluster:
